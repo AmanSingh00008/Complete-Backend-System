@@ -1,7 +1,8 @@
 const express = require("express");
+const env = require("dotenv");config();
 const app = express();
-const port = 3000;
-app.use(express, json());
+const port = process.env.PORT || 3000;
+app.use(express,json());
 
 let teaData = [];
 let nextId = 1;

@@ -4,6 +4,8 @@ const env = require("dotenv");config();
 const app = express();
 const port = process.env.PORT || 3000;
 app.use(express,json());
+import logger from '../utils/logger';
+import morgan from 'morgan';
 
 let teaData = [];
 let nextId = 1;
@@ -14,6 +16,8 @@ app.post("/teas", () => {
   teaData.push(newTea);
   res.status(201).json(newTea);
 });
+
+const morganFormat = ":method :url :status :response-time ms";
 
 app.get("/teas", (req, res) => {
   res.status(200).send(teaData);

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 const express = require("express");
 const env = require("dotenv");config();
 const app = express();
